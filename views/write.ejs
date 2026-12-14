@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일기 쓰기</title>
+</head>
+<body>
+  <h1>일기 쓰기</h1>
+
+  <form action="/diaries" method="POST">
+    <p>
+      <label for="title">제목</label><br>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        required
+      >
+    </p>
+
+    <p>
+      <label for="content">내용</label><br>
+      <textarea
+        id="content"
+        name="content"
+        rows="10"
+        cols="40"
+        required
+      ></textarea>
+    </p>
+
+    <button type="submit">저장하기</button>
+    <a href="/">목록으로</a>
+  </form>
+</body>
+</html>

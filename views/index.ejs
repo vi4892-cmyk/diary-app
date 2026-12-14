@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 일기장</title>
+</head>
+<body>
+  <h1>나의 일기장</h1>
+<a href="/diaries/new">일기 쓰기</a>
+  <% if (diaries.length === 0) { %>
+    <p>작성된 일기가 없습니다.</p>
+  <% } %>
+
+  <% diaries.forEach((diary) => { %>
+    <article>
+      <h2><%= diary.title %></h2>
+      <a href="/diaries/<%= diary._id %>/edit">수정하기</a>
+      <form
+  action="/diaries/<%= diary._id %>/delete"
+  method="POST"
+  onsubmit="return confirm('이 일기를 삭제할까요?');"
+>
+  <button type="submit">삭제하기</button>
+</form>
+      <p style="white-space: pre-wrap;"><%= diary.content %></p>
+      <hr>
+    </article>
+  <% }); %>
+</body>
+</html>

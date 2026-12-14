@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일기 수정</title>
+</head>
+<body>
+  <h1>일기 수정</h1>
+
+  <form action="/diaries/<%= diary._id %>/edit" method="POST">
+    <p>
+      <label for="title">제목</label><br>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        value="<%= diary.title %>"
+        required
+      >
+    </p>
+
+    <p>
+      <label for="content">내용</label><br>
+      <textarea
+        id="content"
+        name="content"
+        rows="10"
+        cols="40"
+        required
+      ><%= diary.content %></textarea>
+    </p>
+
+    <button type="submit">수정 완료</button>
+    <a href="/">취소</a>
+  </form>
+</body>
+</html>
