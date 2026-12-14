@@ -129,6 +129,5 @@ async function startServer() {
 }
 
 startServer();
-startServer();
 
 module.exports = app;
